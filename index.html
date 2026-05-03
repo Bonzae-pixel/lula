@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una carta para Lula</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=MedievalSharp&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --paper: #f5f0e8;
+  --paper-dark: #ede6d4;
+  --ink: #1a1208;
+  --ink-faded: #3d3020;
+  --ink-very-faded: #7a6a50;
+  --red: #8b1a1a;
+  --sepia: #6b4f2a;
+  --sepia-light: #c4a882;
+  --shadow: rgba(30,20,10,0.18);
+}
+
+html, body {
+  min-height: 100vh;
+  background: #1a1410;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1rem 6rem;
+  font-family: 'UnifrakturMaguntia', cursive;
+  overflow-x: hidden;
+}
+
+/* Wood table texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(92deg, transparent 0px, rgba(255,255,255,0.015) 1px, transparent 2px, transparent 80px),
+    repeating-linear-gradient(180deg, transparent 0px, rgba(0,0,0,0.1) 1px, transparent 2px, transparent 120px),
+    linear-gradient(160deg, #1a1208 0%, #2a1f10 40%, #1a1208 100%);
+  z-index: 0;
+}
+
+/* Candlelight glow */
+body::after {
+  content: '';
+  position: fixed;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(ellipse, rgba(255,200,80,0.07) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+  animation: flicker 4s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  0%   { opacity: 0.7; transform: translateX(-50%) scale(1); }
+  33%  { opacity: 1; transform: translateX(-50%) scale(1.02); }
+  66%  { opacity: 0.85; transform: translateX(-50%) scale(0.98); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1.01); }
+}
+
+/* Envelope intro */
+#envelope-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #1a1410;
+  transition: opacity 1.2s ease;
+}
+#envelope-scene.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  cursor: pointer;
+  animation: float-env 3s ease-in-out infinite alternate;
+}
+@keyframes float-env {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-10px); }
+}
+
+.env-body {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #d4c4a0 0%, #c4b080 100%);
+  border-radius: 4px 4px 6px 6px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+.env-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 50%),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,0,0,0.03) 40px, rgba(0,0,0,0.03) 41px);
+}
+
+/* Envelope flap */
+.env-flap {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 95px solid #b8a070;
+  transform-origin: top center;
+  transition: transform 1s cubic-bezier(0.4,0,0.2,1);
+  z-index: 2;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+}
+
+/* V crease on flap */
+.env-flap::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -140px;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 50px solid rgba(0,0,0,0.06);
+}
+
+.env-left {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 0;
+  border-bottom: 90px solid #c4b485;
+  border-right: 140px solid transparent;
+}
+.env-right {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 0; height: 0;
+  border-bottom: 90px solid #baa87a;
+  border-left: 140px solid transparent;
+}
+
+/* Wax seal */
+.wax-seal {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c0392b, #8b1a1a);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4), inset 0 -2px 4px rgba(0,0,0,0.3);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 3;
+  font-size: 1.4rem;
+  color: rgba(255,255,255,0.7);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.envelope.open .wax-seal {
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+.env-hint {
+  margin-top: 2.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: rgba(255,220,150,0.5);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  animation: pulse-hint 2s ease-in-out infinite alternate;
+}
+@keyframes pulse-hint {
+  from { opacity: 0.4; }
+  to   { opacity: 0.8; }
+}
+
+/* ---- LETTER ---- */
+#letter-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+#letter-wrap.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.paper {
+  background: var(--paper);
+  border-radius: 2px;
+  padding: 4rem 4.5rem 5rem;
+  position: relative;
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.5),
+    0 10px 30px rgba(0,0,0,0.3),
+    inset 0 0 60px rgba(150,120,70,0.08);
+  min-height: 700px;
+}
+
+/* Paper texture lines */
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 31px,
+      rgba(180,160,120,0.12) 31px,
+      rgba(180,160,120,0.12) 32px
+    );
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Left margin red line */
+.paper::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 3.2rem;
+  width: 1px;
+  background: rgba(139,26,26,0.25);
+  border-radius: 1px;
+}
+
+/* Paper fold top right */
+.paper-fold {
+  position: absolute;
+  top: 0; right: 0;
+  width: 0; height: 0;
+  border-top: 36px solid #1a1410;
+  border-left: 36px solid transparent;
+  z-index: 2;
+}
+.paper-fold::after {
+  content: '';
+  position: absolute;
+  top: -36px; left: -36px;
+  width: 0; height: 0;
+  border-top: 36px solid #c8be9e;
+  border-left: 36px solid transparent;
+  filter: brightness(0.85);
+}
+
+/* Watermark */
+.watermark {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(-15deg);
+  font-size: 8rem;
+  opacity: 0.025;
+  color: var(--sepia);
+  font-family: 'Cormorant Garamond', serif;
+  pointer-events: none;
+  white-space: nowrap;
+  font-style: italic;
+}
+
+/* Date */
+.letter-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--ink-very-faded);
+  text-align: right;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  letter-spacing: 0.05em;
+}
+
+/* Salutation */
+.letter-salutation {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 2rem;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  min-height: 2.5rem;
+}
+
+/* Body */
+.letter-body {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 1.25rem;
+  color: var(--ink-faded);
+  line-height: 2.05;
+  margin-bottom: 2rem;
+  min-height: 4rem;
+  white-space: pre-wrap;
+  opacity: 0;
+}
+
+/* Signature */
+.letter-signature {
+  margin-top: 2.5rem;
+  text-align: right;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.sig-from {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--ink-very-faded);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3rem;
+}
+.sig-name {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 2.2rem;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* Ink cursor blink */
+.ink-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--ink);
+  vertical-align: middle;
+  margin-left: 1px;
+  animation: blink 0.8s step-end infinite;
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* Scribble / doodle in margin */
+.doodle {
+  position: absolute;
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 0.75rem;
+  color: rgba(107,79,42,0.35);
+  transform: rotate(-90deg);
+  left: 0.6rem;
+  white-space: nowrap;
+  font-style: italic;
+  pointer-events: none;
+}
+
+/* PS section */
+.letter-ps {
+  margin-top: 3rem;
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 1rem;
+  color: var(--ink-very-faded);
+  font-style: italic;
+  opacity: 0;
+  transition: opacity 1s ease;
+  border-top: 1px solid rgba(180,160,120,0.3);
+  padding-top: 1.5rem;
+  min-height: 2rem;
+}
+
+/* Progress */
+#progress {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+#progress.show { opacity: 1; }
+.progress-bar {
+  width: 180px;
+  height: 1px;
+  background: rgba(255,220,150,0.15);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: rgba(255,220,150,0.5);
+  transition: width 0.3s ease;
+}
+.progress-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.75rem;
+  color: rgba(255,220,150,0.35);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* Ink drop animation */
+@keyframes ink-drop {
+  0%   { transform: scale(0); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.ink-drop {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(26,18,8,0.15);
+  pointer-events: none;
+  z-index: 0;
+  animation: ink-drop 0.6s ease-out forwards;
+}
+</style>
+</head>
+<body>
+
+<!-- ENVELOPE SCENE -->
+<div id="envelope-scene">
+  <div class="envelope" id="envelope" onclick="openEnvelope()">
+    <div class="env-body">
+      <div class="env-left"></div>
+      <div class="env-right"></div>
+      <div class="env-flap"></div>
+      <div class="wax-seal">✦</div>
+    </div>
+  </div>
+  <p class="env-hint">toca el sobre para abrirlo...</p>
+</div>
+
+<!-- LETTER -->
+<div id="letter-wrap">
+  <div class="paper" id="paper">
+    <div class="paper-fold"></div>
+    <div class="watermark">Lula</div>
+
+    <div class="doodle" style="top: 35%;">para siempre</div>
+    <div class="doodle" style="top: 65%; font-size: 1rem;">✦</div>
+
+    <div class="letter-date" id="letter-date"></div>
+    <div class="letter-salutation" id="letter-salutation"></div>
+    <div class="letter-body" id="letter-body"></div>
+    <div class="letter-signature" id="letter-signature">
+      <p class="sig-from">con todo el cariño,</p>
+      <p class="sig-name">tu amigo ✦</p>
+    </div>
+    <div class="letter-ps" id="letter-ps"></div>
+  </div>
+</div>
+
+<div id="progress">
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <span class="progress-label" id="progress-label">escribiendo...</span>
+</div>
+
+<script>
+const LETTER = {
+  date: "Mayo, 2026",
+  salutation: "Querida Lula,",
+  paragraphs: [
+    "Hay personas que uno conoce de hace años\ny nunca terminan de sorprender.\nY hay personas que uno conoce hace poco\ny ya siente que las conoce de siempre.\n\nVos sos de las segundas.",
+    "No hace falta mucho tiempo para darse cuenta\nde que alguien tiene algo especial.\nA veces alcanza con una conversación,\nuna risa, un momento.\n\nY con vos alcanzó.",
+    "Ojalá sepas que aunque nos conocemos poco,\nya dejaste huella.\nEsa clase de huella que no se va\npor más que pase el tiempo.",
+    "Gracias por aparecer.\nPor ser como sos sin pedirle permiso a nadie.\nEso, en este mundo, vale muchísimo."
+  ],
+  ps: "P.D. — Esto lo escribió alguien que te conoce poco pero que ya se alegra de que existas."
+};
+
+let phase = 0;
+let charIndex = 0;
+let paraIndex = 0;
+let fullText = "";
+let totalChars = 0;
+let writtenChars = 0;
+let done = false;
+
+function countTotal() {
+  totalChars = LETTER.salutation.length;
+  LETTER.paragraphs.forEach(p => totalChars += p.length);
+  totalChars += LETTER.ps.length;
+}
+countTotal();
+
+function openEnvelope() {
+  const env = document.getElementById('envelope');
+  env.classList.add('open');
+  setTimeout(() => {
+    const scene = document.getElementById('envelope-scene');
+    scene.classList.add('hide');
+    setTimeout(() => {
+      scene.style.display = 'none';
+      startLetter();
+    }, 1200);
+  }, 1200);
+}
+
+function startLetter() {
+  const wrap = document.getElementById('letter-wrap');
+  wrap.classList.add('visible');
+
+  // Show date
+  const dateEl = document.getElementById('letter-date');
+  dateEl.textContent = LETTER.date;
+  setTimeout(() => { dateEl.style.opacity = '1'; }, 600);
+
+  // Start writing salutation after delay
+  setTimeout(() => {
+    document.getElementById('progress').classList.add('show');
+    writeSalutation();
+  }, 1200);
+}
+
+function writeSalutation() {
+  const el = document.getElementById('letter-salutation');
+  el.style.opacity = '1';
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'ink-cursor';
+  el.appendChild(cursor);
+
+  function typeChar() {
+    if (i < LETTER.salutation.length) {
+      cursor.remove();
+      el.textContent = LETTER.salutation.slice(0, i+1);
+      el.appendChild(cursor);
+      i++;
+      writtenChars++;
+      updateProgress();
+      const delay = 60 + Math.random() * 60;
+      setTimeout(typeChar, delay);
+    } else {
+      cursor.remove();
+      setTimeout(writeParagraphs, 500);
+    }
+  }
+  setTimeout(typeChar, 300);
+}
+
+function writeParagraphs() {
+  const el = document.getElementById('letter-body');
+  el.style.opacity = '1';
+  paraIndex = 0;
+  fullText = "";
+
+  const cursor = document.createElement('span');
+  cursor.className = 'ink-cursor';
+
+  function nextPara() {
+    if (paraIndex >= LETTER.paragraphs.length) {
+      cursor.remove();
+      showSignature();
+      return;
+    }
+    const para = LETTER.paragraphs[paraIndex];
+    const prefix = paraIndex > 0 ? "\n\n" : "";
+    let i = 0;
+
+    function typeChar() {
+      if (i < para.length) {
+        cursor.remove();
+        fullText += para[i];
+        el.textContent = (paraIndex === 0 ? "" : "") + fullText;
+        el.appendChild(cursor);
+        i++;
+        writtenChars++;
+        updateProgress();
+
+        // Variable speed — slower at punctuation
+        let delay = 28 + Math.random() * 35;
+        const ch = para[i-1];
+        if (ch === '.' || ch === ',') delay = 180 + Math.random() * 120;
+        else if (ch === '\n') delay = 300;
+        else if (ch === ' ') delay = 20 + Math.random() * 20;
+
+        setTimeout(typeChar, delay);
+      } else {
+        paraIndex++;
+        fullText += prefix;
+        if (paraIndex < LETTER.paragraphs.length) {
+          setTimeout(nextPara, 600);
+        } else {
+          cursor.remove();
+          setTimeout(showSignature, 800);
+        }
+      }
+    }
+
+    el.textContent = fullText;
+    el.appendChild(cursor);
+    typeChar();
+  }
+
+  nextPara();
+}
+
+function showSignature() {
+  const sig = document.getElementById('letter-signature');
+  sig.style.opacity = '1';
+  setTimeout(writePS, 1000);
+}
+
+function writePS() {
+  const el = document.getElementById('letter-ps');
+  el.style.opacity = '1';
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'ink-cursor';
+  el.appendChild(cursor);
+
+  function typeChar() {
+    if (i < LETTER.ps.length) {
+      cursor.remove();
+      el.textContent = LETTER.ps.slice(0, i+1);
+      el.appendChild(cursor);
+      i++;
+      writtenChars++;
+      updateProgress();
+      const delay = 35 + Math.random() * 40;
+      setTimeout(typeChar, delay);
+    } else {
+      cursor.remove();
+      done = true;
+      document.getElementById('progress-label').textContent = 'carta completa ✦';
+      setTimeout(() => {
+        document.getElementById('progress').style.opacity = '0';
+      }, 3000);
+    }
+  }
+  typeChar();
+}
+
+function updateProgress() {
+  const pct = Math.min(100, Math.round((writtenChars / totalChars) * 100));
+  document.getElementById('progress-fill').style.width = pct + '%';
+  if (pct < 100) {
+    document.getElementById('progress-label').textContent = 'escribiendo... ' + pct + '%';
+  }
+}
+
+// Ink drops on click while writing
+document.addEventListener('click', e => {
+  if (done) return;
+  const drop = document.createElement('div');
+  drop.className = 'ink-drop';
+  const size = 20 + Math.random() * 40;
+  drop.style.cssText = `left:${e.clientX - size/2}px; top:${e.clientY - size/2}px; width:${size}px; height:${size}px;`;
+  document.body.appendChild(drop);
+  setTimeout(() => drop.remove(), 600);
+});
+</script>
+</body>
+</html>
